@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>台式早餐店｜統計測試版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8e9;color:#173c36;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
+iframe{flex:1;min-height:0;border:0;width:100%;display:block;background:#fff8e9}
+[hidden]{display:none!important}
+header{background:#173c36;color:white;font-size:14px;padding:6px 12px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+button,a{cursor:pointer;color:inherit;font:inherit;font-weight:bold}
+button{background:#ffda83;border:0;border-radius:7px;padding:5px 11px;color:#203633;white-space:nowrap}
+dialog,#note{width:min(92vw,470px);padding:22px;border:1px solid #dfd4bb;border-radius:14px;color:#173c36;background:#fffdf7}
+#note{margin:auto}dialog::backdrop{background:#10221f99}
+h1{font-size:21px;margin:0 0 8px}p{margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:5px;border-bottom:1px solid #e3dece}
+th:first-child{text-align:left}small{display:block;font-size:13px;line-height:1.5;margin:10px 0}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style></head>
+<body>
+<header hidden id="bar"><span id="state" role="status">測試區 · 載入中</span><button id="open" type="button">查看統計</button></header>
+<section id="note" hidden><h1>早餐店統計測試版</h1><p id="msg"></p>
+<a href="https://anewbiestart.github.io/breakfast-personality/stats-test.html#check">開啟已上傳的測試頁</a></section>
+<dialog id="panel" aria-labelledby="title">
+<h1 id="title">本次測試紀錄</h1>
+<small>從這次載入測試頁起計算。重新整理會清空這張表，D1 的測試數字會保留。</small>
+<table><thead><tr><th>項目</th><th>操作</th><th>寫入成功</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="totals" aria-live="polite"></p>
+<small>開啟結果頁後，標有「測試」的課程按鈕只測點擊，不會前往報名。測試數字不計入正式統計。</small>
+<small>活動統計只保存日期、環境與六項次數，包含重複操作。統計資料庫不主動儲存姓名、AD 帳號、Email、IP 位址或個人答案。網站平台另有其連線與安全紀錄。</small>
+<nav><button id="refresh" type="button">更新累計</button><button id="close" type="button">回到測驗</button></nav></dialog>
+<iframe hidden id="game" title="當設計思維遇上台式早餐"></iframe>
+<script>
+(() => {
+  "use strict";
+  const base = "https://dt-breakfast-api.wendyboy1990.workers.dev";
+  const site = "https://anewbiestart.github.io";
+  const folder = "/breakfast-personality/";
+  const debug = location.hash === "#check";
+  const el = id => document.getElementById(id);
+  const frame = el("game");
+  const labels = {
+    page_views:"網站瀏覽", quiz_starts:"開始測驗", quiz_completions:"完成測驗",
+    card_downloads:"角色卡下載", workshop_clicks:"DT 體驗工作坊", coach_clicks:"DT 基礎教練訓"
+  };
+  const counts = new Map(Object.keys(labels).map(k=>[k,{sent:0,ok:0}]));
+  function message(text) {
+    el("note").hidden=false;
+    el("msg").textContent=text;
+    frame.hidden=true;
+    el("bar").hidden=true;
+  }
+  if(location.origin!==site || location.pathname!==folder+"stats-test.html"){
+    message("這個檔案需要和遊戲 index.html 一起放在 GitHub 上。請用原檔名 stats-test.html 上傳到 breakfast-personality 的最上層，再使用下方連結測試。在電腦上直接開啟不會送出資料。");
+    return;
+  }
+  if(window.top!==window.self) return;
+  el("bar").hidden=!debug;
+  let pending=0,failed=0,done=0,loaded=false,seq=0;
+  function display(){
+    if(!debug) return;
+    el("state").textContent="測試區 · "+(failed ? "有 "+failed+" 次未確認寫入" : pending ? "傳送中" : "已寫入 "+done+" 次");
+    el("rows").innerHTML=Array.from(counts,([k,c])=>"<tr><th>"+labels[k]+"</th><td>"+c.sent+"</td><td>"+c.ok+"</td></tr>").join("");
+  }
+  async function request(path,options) {
+    const ctrl = new AbortController();
+    const id = setTimeout(()=>ctrl.abort(),8500);
+    try {
+      const result=await fetch(base+path,{mode:"cors",credentials:"omit",referrerPolicy:"no-referrer",
+         cache:"no-store",signal:ctrl.signal,...options});
+      if(!result.ok) throw new Error("HTTP "+result.status);
+      return result;
+    } finally {clearTimeout(id)}
+  }
+  async function readTotals() {
+    const turn=++seq;
+    const target=el("totals");
+    target.textContent="讀取測試區累計中…";
+    try {
+      const data=await (await request("/stats",{method:"GET"})).json();
+      if(![data.page_views,data.card_downloads].every(Number.isSafeInteger)) throw new Error();
+      if(turn===seq) target.textContent="測試區歷來累計：瀏覽 "+data.page_views+" 次、下載 "+data.card_downloads+" 次。";
+    } catch {
+      if(turn===seq) target.textContent="目前讀不到累計，仍可繼續遊戲。請確認網路及 GAME_ORIGIN。";
+    }
+  }
+  async function send(key) {
+    const c=counts.get(key);
+    if(!c)return;
+    c.sent++;pending++;display();
+    try{
+      const r=await request("/event",{method:"POST",body:key,headers:{"Content-Type":"text/plain"},keepalive:true});
+      if(r.status!==204)throw new Error();
+      c.ok++;done++;
+    }catch{failed++}
+    finally{pending--;display();if(!pending && el("panel").open)void readTotals()}
+  }
+  el("open").onclick=()=>{display();el("panel").showModal();void readTotals()};
+  el("close").onclick=()=>el("panel").close();
+  el("refresh").onclick=()=>void readTotals();
+  const courseKey = node => {
+    const card=node.closest(".dt-cta");
+    const title=card?.querySelector("h3")?.textContent || "";
+    return title.includes("工作坊")?"workshop_clicks":title.includes("教練訓")?"coach_clicks":null;
+  };
+  function attach(doc) {
+    const get = s=>doc.querySelector(s);
+    if(!get("#screen") || !get("#start")) {
+      message("未找到遊戲首頁。請確認 stats-test.html 和原有的 index.html 放在同一層，且原本的遊戲網址可以開啟。");
+      return;
+    }
+    let phase="home";
+    function sync(){
+      if(get("#start")){phase="home";return}
+      if(get("#again") && get(".result-actions a[download]")){
+        if(phase==="quiz")void send("quiz_completions");
+        phase="result";
+        if(debug){
+          for(const btn of doc.querySelectorAll(".dt-cta button[disabled]")){
+            const key=courseKey(btn);
+            if(!key || !btn.title.includes("連結尚未提供"))continue;
+            const temp=doc.createElement("button");
+            temp.type="button";temp.className=btn.className;
+            temp.dataset.testEvent=key;
+            temp.textContent=labels[key]+"（測試）";
+            temp.title="只測試點擊，不會開啟課程頁面";
+            btn.replaceWith(temp);
+          }
+        }
+        return;
+      }
+      if(get("#next") && get(".quiz-heading")){
+        if(phase!=="quiz")void send("quiz_starts");
+        phase="quiz";
+      }
+    }
+    doc.addEventListener("click", e=>{
+      const node=e.target.closest?.("a,button");
+      if(!node || node.disabled || !e.isTrusted)return;
+      if(node.matches(".result-actions a[download]")){void send("card_downloads");return}
+      const key=courseKey(node);
+      if(!key)return;
+      if(debug && node.dataset.testEvent===key){
+        e.preventDefault();e.stopImmediatePropagation();void send(key);return;
+      }
+      if(node.matches("a[href]") && /^https?:/i.test(node.protocol) && !node.getAttribute("href").startsWith("#"))void send(key);
+    },true);
+    new MutationObserver(sync).observe(doc.body,{childList:true,subtree:true});
+    sync();
+    void send("page_views");
+  }
+  frame.addEventListener("load",()=>{
+    if(loaded)return;
+    try{
+      if(frame.contentWindow.location.href==="about:blank")return;
+      loaded=true;
+      attach(frame.contentDocument);
+    }catch{message("無法讀取遊戲，請確認兩個檔案都在同一個 GitHub Pages 網站。")}
+  });
+  frame.src=folder+"index.html?stats_test=1";
+  frame.hidden=false;
+})();
+</script>
+</body></html>
