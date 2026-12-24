@@ -26,8 +26,6 @@
 #bf-bill{display:block;width:100%;margin:0;padding:0;color:#352923;text-align:center;line-height:1.5;font-family:inherit;background:#f9ebcc;flex:none;clear:both}
 #bf-bill .bf-stripe{height:12px;border-block:2px solid #a26841;background:repeating-linear-gradient(90deg,#db9858 0 16px,#ffdf9d 16px 32px)}
 #bf-bill .bf-ticket{margin:auto;padding:20px 16px 16px;max-width:840px}
-#bf-bill .bf-heading{font-size:clamp(19px,3.3vw,25px);color:#813a29;font-weight:900;letter-spacing:.045em;display:flex;gap:11px;align-items:center;justify-content:center;line-height:1.4}
-#bf-bill .bf-heading:before,#bf-bill .bf-heading:after{content:"";width:12px;height:12px;background:#ca602c;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
 #bf-bill .bf-totals{display:grid;grid-template-columns:1fr 1fr;margin:14px auto 12px;padding:15px 0;max-width:665px;background:#fff8e5;border-block:2px dashed #bd8957}
 #bf-bill .bf-item{display:flex;align-items:center;justify-content:center;gap:clamp(9px,2vw,20px);min-width:0;padding:0 6px}
 #bf-bill .bf-item+.bf-item{border-left:2px dashed #dbb17a}
@@ -40,10 +38,6 @@
 #bf-bill .bf-note:empty{display:none}
 #bf-bill .bf-note{font-weight:700;color:#813a29;margin:0 0 6px}
 #bf-bill .bf-info{margin:0 auto;max-width:670px}
-#bf-bill summary{cursor:pointer;color:#713824;display:list-item;width:fit-content;margin:2px auto 0;font-weight:800;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
-#bf-bill summary:focus-visible{outline:2px solid #713824}
-#bf-bill .bf-extra{background:#fff8e5;margin:6px auto;padding:10px 16px;text-align:left;border-left:3px solid #b87a43}
-#bf-bill .bf-extra div+div{margin-top:6px}
 #bf-bill[data-wide] .bf-n{font-size:clamp(20px,3vw,32px)}
 #bf-bill[data-wide] .bf-item svg{display:none}
 @media(max-width:620px){
@@ -55,6 +49,185 @@
 #bf-bill .bf-label{letter-spacing:0}
 }
 @media(max-width:345px){#bf-bill .bf-item{padding:0 2px}#bf-bill .bf-label{font-size:13px}#bf-bill .bf-n{font-size:24px}}
+
+/* 首頁與結果頁｜統計與說明共用一個緊湊區塊，展開時自然增高 */
+#bf-bill.bf-compact .bf-stripe{height:8px;border-width:1px}
+#bf-bill.bf-compact .bf-ticket{max-width:908px;padding:10px 18px 9px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:center}
+#bf-bill.bf-compact .bf-totals{margin:0 auto;width:100%;max-width:690px;padding:6px 0;border-width:1px;grid-template-columns:1fr 1fr}
+#bf-bill.bf-compact .bf-item{gap:10px;flex-direction:row;line-height:1.25}
+#bf-bill.bf-compact .bf-item svg{width:30px}
+#bf-bill.bf-compact .bf-item>div{display:flex;align-items:center;flex-wrap:wrap-reverse;justify-content:center;gap:1px 9px}
+#bf-bill.bf-compact .bf-label{font-size:14px;letter-spacing:0;margin:0;white-space:nowrap}
+#bf-bill.bf-compact .bf-number{gap:3px;font-size:14px;white-space:nowrap}
+#bf-bill.bf-compact .bf-n{font-size:26px}
+#bf-bill.bf-compact[data-wide] .bf-n{font-size:20px}
+#bf-bill.bf-compact .bf-note,#bf-bill.bf-compact .bf-info{grid-column:1/-1;line-height:1.42;font-size:13px;max-width:none;margin:0}
+#bf-bill.bf-compact .bf-info{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px}
+#bf-bill.bf-compact .bf-note[data-duplicate]{display:none}
+@media(max-width:800px){
+ #bf-bill.bf-compact .bf-ticket{padding:7px 10px;gap:4px 10px}
+ #bf-bill.bf-compact .bf-item{gap:6px}
+ #bf-bill.bf-compact .bf-n{font-size:22px}
+ #bf-bill.bf-compact .bf-item svg{width:25px}
+ #bf-bill.bf-compact .bf-label{font-size:13px}
+ #bf-bill.bf-compact .bf-info{gap:2px 6px}
+}
+@media(max-width:675px){
+ #bf-bill.bf-compact .bf-ticket{grid-template-columns:1fr;gap:4px}
+ #bf-bill.bf-compact .bf-totals{padding:4px 0}
+ #bf-bill.bf-compact .bf-info{font-size:12px;line-height:1.38;gap:2px 6px}
+ #bf-bill.bf-compact .bf-info>div:nth-child(2){order:3;flex-basis:100%;text-wrap:balance}
+ #bf-bill.bf-compact .bf-item>div{gap:0 5px}
+ #bf-bill.bf-compact .bf-item svg{width:24px}
+}
+@media(max-width:480px){
+ #bf-bill.bf-compact .bf-ticket{padding:6px 8px;gap:3px}
+ #bf-bill.bf-compact .bf-item>div{flex-direction:column}
+ #bf-bill.bf-compact .bf-item{gap:8px;padding:0 2px}
+ #bf-bill.bf-compact .bf-info{gap:0 4px}
+ #bf-bill.bf-compact .bf-label{font-weight:700}
+}
+@media(max-height:655px) and (max-width:675px){
+ #bf-bill.bf-compact .bf-stripe{height:5px}
+ #bf-bill.bf-compact .bf-ticket{padding:4px 6px;gap:2px}
+ #bf-bill.bf-compact .bf-item svg{display:none}
+ #bf-bill.bf-compact .bf-n{font-size:18px}
+ #bf-bill.bf-compact .bf-item>div{flex-direction:row}
+ #bf-bill.bf-compact .bf-totals{padding:3px 0}
+}
+@media(max-height:505px){
+ #bf-bill.bf-compact .bf-stripe{height:5px}
+ #bf-bill.bf-compact .bf-ticket{padding:4px 6px;gap:2px 5px}
+ #bf-bill.bf-compact .bf-item svg{display:none}
+ #bf-bill.bf-compact .bf-n{font-size:18px}
+ #bf-bill.bf-compact .bf-totals{padding:3px 0}
+ #bf-bill.bf-compact .bf-info{font-size:12px;line-height:1.3}
+}
+/* 結果頁｜先看角色與課程，再深入閱讀教練特質 */
+#screen:has(.bf-result){padding:24px 28px}
+#screen .bf-result{gap:16px 24px;grid-template-columns:clamp(224px,29vw,294px) minmax(0,1fr)}
+#screen .bf-result .result-info{gap:10px;min-width:0}
+#screen .bf-result .result-info h1{font-size:clamp(30px,3.5vw,41px)}
+#screen .bf-result .partner-box{padding:9px 12px}
+#screen .bf-result .more-breakfast{margin:4px 0 0;min-width:0;width:100%}
+#screen .bf-result .more-breakfast summary{padding:9px 13px;line-height:1.5;min-height:42px}
+#screen .bf-result .more-breakfast summary:hover{background:#f8da99}
+#screen .bf-result .other-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,252px),1fr));gap:8px;padding:3px 9px 10px}
+#screen .bf-result .other-item{grid-template-columns:64px minmax(0,1fr);padding:8px}
+#screen .bf-result .result-info .small{font-size:13px}
+#screen .bf-result .dt-learning{padding:13px 16px 16px;grid-template-columns:auto 1fr;align-items:center;gap:10px 16px}
+#screen .bf-result .dt-learning>h3{font-size:18px;color:#385331;line-height:1.4}
+#screen .bf-result .dt-learning>p{margin:0!important;font-size:14px;line-height:1.5!important}
+#screen .bf-result .dt-learning>p{text-wrap:pretty}
+#screen .bf-result .bf-download-reminder{
+  display:block;color:#8a391f;font-size:16px;font-weight:900;line-height:1.4;
+  margin-bottom:2px;letter-spacing:.02em;
+}
+#screen .bf-result .bf-download-reminder::before{content:"↑";font-weight:900;margin-right:.3em}
+
+#screen .bf-result .dt-cta-grid{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#screen .bf-result .dt-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:10px 12px 12px}
+#screen .bf-result .dt-cta h3{font-size:17px;line-height:1.4}
+#screen .bf-result .dt-cta p{font-size:14px;line-height:1.5}
+#screen .bf-result .dt-cta .btn{grid-row:1/3;grid-column:2;margin:0;padding:8px 10px;min-height:44px;font-size:15px;line-height:1.4;max-width:144px;text-wrap:balance}
+#screen .bf-result .dt-cta .btn[data-bf-test]{font-size:14px;max-width:132px}
+@media(min-width:761px) and (max-height:790px){
+ body:has(#screen .bf-result){padding-block:12px 20px}
+ #game:has(.bf-result) header{padding-block:10px 9px}
+ #screen:has(.bf-result){padding-block:20px}
+ #screen .bf-result{grid-template-columns:clamp(216px,37vh,280px) minmax(0,1fr);row-gap:13px}
+ #screen .bf-result .result-info{gap:7px}
+ #screen .bf-result .result-info h1{font-size:36px}
+ #screen .bf-result .result-description{line-height:1.45}
+ #screen .bf-result .result-actions .btn{min-height:46px;padding-block:8px}
+ #screen .bf-result .dt-learning{padding:10px 12px 13px;row-gap:8px}
+}
+@media(max-width:940px){
+ #screen .bf-result .dt-learning{grid-template-columns:minmax(0,1fr);gap:5px}
+ #screen .bf-result .dt-cta-grid{margin-top:3px;gap:8px}
+ #screen .bf-result .dt-cta{padding:9px 9px 11px;gap:3px 7px}
+ #screen .bf-result .dt-cta .btn{max-width:116px;padding:7px;font-size:14px}
+}
+@media(max-width:760px){
+ #screen:has(.bf-result){padding:22px 14px}
+ #screen .bf-result{grid-template-columns:minmax(0,1fr);row-gap:15px}
+ #screen .bf-result .card-display{width:min(100%,240px);margin:auto}
+ #screen .bf-result .result-info{gap:9px}
+ #screen .bf-result .result-actions .btn{padding:9px 5px;font-size:15px;min-height:46px}
+ #screen .bf-result .dt-learning{padding:12px}
+ #screen .bf-result .dt-cta-grid{grid-template-columns:minmax(0,1fr)}
+ #screen .bf-result .dt-cta h3{font-size:16px}
+ #screen .bf-result .dt-cta .btn{max-width:126px}
+ #screen .bf-result .dt-cta .btn[data-bf-test]{max-width:111px}
+}
+@media(max-width:520px){
+ #screen .bf-result .dt-learning{padding:10px}
+ #screen .bf-result .dt-cta{grid-template-columns:1fr;gap:5px;padding:10px 12px 13px}
+ #screen .bf-result .dt-cta .btn,#screen .bf-result .dt-cta .btn[data-bf-test]{grid-area:auto;max-width:none;font-size:15px;margin-top:3px}
+ #screen .bf-result .dt-cta h3{font-size:17px}
+ #screen .bf-result .dt-cta p{font-size:14px}
+ #screen .bf-result .result-description{font-size:16px}
+ #screen .bf-result .partner-box{gap:9px;padding:8px}
+}
+
+/* Keep course names intact and give the coaching copy room for one desktop line. */
+#screen .bf-result .dt-section:has(>.dt-copy){
+  grid-template-columns:minmax(0,1fr);
+  padding-inline:14px;
+  container:bf-coach / inline-size;
+}
+#screen .bf-result .dt-copy{min-width:0;grid-template-columns:minmax(0,1fr)}
+#screen .bf-result .dt-copy>p{margin:0;text-wrap:balance;line-break:strict}
+@container bf-coach (min-width:860px){
+  #screen .bf-result .dt-copy>p{
+    font-size:clamp(14px,1.51cqi,15px);
+    letter-spacing:clamp(-.065em,calc(1.51cqi - 1em),0px);
+    white-space:nowrap;
+  }
+}
+#screen .bf-result .dt-cta .btn,
+#screen .bf-result .dt-cta .btn[data-bf-test]{
+  white-space:nowrap;
+  text-wrap:nowrap;
+  max-width:none;
+  min-width:max-content;
+  width:max-content;
+  letter-spacing:normal;
+}
+@media(min-width:941px){
+  #screen .bf-result .dt-cta .btn{min-width:154px}
+  #screen .bf-result .dt-cta .btn[data-bf-test]{min-width:198px}
+}
+@media(min-width:761px) and (max-width:940px){
+  #screen .bf-result .dt-cta{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:start;row-gap:6px}
+  #screen .bf-result .dt-cta .btn,
+  #screen .bf-result .dt-cta .btn[data-bf-test]{grid-area:auto;width:100%}
+}
+@media(max-width:520px){
+  #screen .bf-result .dt-cta .btn,
+  #screen .bf-result .dt-cta .btn[data-bf-test]{width:100%;padding-inline:6px}
+}
+#bf-bill.bf-compact.bf-short .bf-ticket{padding:3px 5px;gap:2px 8px}
+#bf-bill.bf-compact.bf-short .bf-stripe{height:4px}
+#bf-bill.bf-compact.bf-short .bf-item svg{display:none}
+#bf-bill.bf-compact.bf-short .bf-totals{padding:3px 0}
+#bf-bill.bf-compact.bf-short .bf-n{font-size:18px}
+#bf-bill.bf-compact.bf-short .bf-item>div{flex-direction:row}
+#bf-bill.bf-compact.bf-short .bf-info{font-size:12px;line-height:1.35}
+#bf-bill .bf-credits{
+  grid-column:1/-1;width:100%;max-width:690px;margin:0 auto;
+  border-top:1px solid #d5b68a;padding-top:5px;
+  color:#70513d;text-align:center;font:400 12.5px/1.38 Arial,sans-serif;
+  text-wrap:balance;
+}
+#bf-bill .bf-credits span,#bf-bill .bf-credits strong{white-space:nowrap}
+#bf-bill .bf-credits strong{font-weight:700;color:#543926}
+#bf-bill.bf-short .bf-credits{padding-top:3px;font-size:12px;line-height:1.25}
+@media(max-width:480px){
+  #bf-bill .bf-credits{padding-top:4px;font-size:12px;line-height:1.32}
+}
+
+
 </style>
 <style>
 #checkbar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#173f39;color:white;padding:0 12px;height:50px;font-size:14px;gap:4px}
@@ -67,6 +240,8 @@
 #records :is(th,td){padding:7px 2px;text-align:right;border-bottom:1px solid #dfddcb}
 #records tr>:first-child{text-align:left}
 #records button{margin-top:5px;background:#176357;color:white}
+#records .bf-report-credit{margin-top:14px;padding-top:9px;border-top:1px solid #d3dcd2;text-align:center;color:#46615b;font:400 12px/1.4 Arial,sans-serif;text-wrap:balance}
+#records .bf-report-credit span{white-space:nowrap}
 #demo a{color:#ffe6af}#demo a:focus-visible{outline:2px solid white}
 </style>
 </head>
@@ -75,10 +250,9 @@
 <h1>早餐店統計測試版</h1><p>請先將本檔案上傳到遊戲首頁所在的資料夾，再開啟測試頁。</p><a href="https://anewbiestart.github.io/breakfast-personality/stats-test.html#check" rel="noreferrer">開啟已上傳的測試頁</a>
 <p>以下為示意數字，預覽時不會寫入統計。</p>
 <div id="paper">
-<footer id="bf-bill" aria-label="早餐店累積統計">
+<footer id="bf-bill" class="bf-compact" aria-label="早餐店累積統計">
 <div class="bf-stripe" aria-hidden="true"></div>
 <div class="bf-ticket">
-<div class="bf-heading" role="heading" aria-level="2">早餐店，熱鬧非凡！</div>
 <div class="bf-totals" aria-live="polite" aria-atomic="true">
 <div class="bf-item">
 <svg aria-hidden="true" viewBox="0 0 26 24" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
@@ -109,14 +283,12 @@
 </div>
 <div class="bf-note" role="status"></div>
 <div class="bf-info">
-<div>重複操作會計次，下載以點擊按鈕計算。</div>
+<div>重複操作會計次，下載以點擊為準。</div>
 <div>活動統計不主動儲存員工姓名、AD 帳號、Email、IP 位址或個人答題內容。</div>
-<details>
-<summary>統計方式與隱私說明</summary>
-<div class="bf-extra">
-<div>本活動統計資料庫只按日期與資料區累計網站瀏覽、開始與完成測驗、角色卡下載和兩門課程的點擊次數。下載次數無法確認檔案是否已存入裝置。</div>
-<div>網站託管及網路服務平台（GitHub Pages、Cloudflare）可能因維運或安全需要處理或記錄 IP 等連線資訊。</div>
-</div></details>
+</div>
+<div class="bf-credits" lang="en">
+<div>Created by Learning &amp; Development Dept., <span>HR Center</span></div>
+<div>Designed &amp; Developed by <strong>Stacy Chen</strong></div>
 </div>
 </div>
 </footer>
@@ -137,6 +309,7 @@
 <p>標有「測試」的課程按鈕只測點擊，不會前往報名。測試數字不計入正式統計。</p>
 <p>統計資料庫只累計操作次數，不主動儲存員工姓名、AD 帳號、Email、IP 位址或個人答題內容。</p>
 <button id="refresh" type="button">更新累計</button> <button id="back" type="button">回到測驗</button>
+<div class="bf-report-credit" lang="en">Created by Learning &amp; Development Dept., <span>HR Center</span></div>
 </dialog>
 <iframe hidden id="player" title="台式早餐店測試版" referrerpolicy="no-referrer"></iframe>
 <script>
@@ -155,13 +328,13 @@
   function paint(data, note) {
     const views = data?.page_views, cards = data?.card_downloads;
     const valid = [views,cards].every(n => Number.isSafeInteger(n) && n >= 0);
-    const caption = !valid ? "早餐店的人氣紀錄" : views > 1 ? "早餐店，熱鬧非凡！" : "早餐店，開張囉！";
-    bill.querySelector(".bf-heading").textContent = caption;
     bill.toggleAttribute("data-wide",valid && Math.max(views,cards) >= 100000);
     bill.querySelectorAll("[data-total]").forEach(el => {
       el.textContent = valid ? number.format(data[el.dataset.total]) : "—";
     });
-    bill.querySelector(".bf-note").textContent = note;
+    const line=bill.querySelector(".bf-note");
+    line.textContent=note;
+    line.toggleAttribute("data-duplicate",note===notice && !find("#checkbar").hidden);
   }
   if (!hosted) {
     const buttons = find("#options").querySelectorAll("button");
@@ -242,18 +415,59 @@
     style.textContent = find("#receipt-css").textContent + "\n#game{flex-shrink:0}body{height:auto;min-height:100vh}";
     doc.head.append(style);
     const container = get("#screen").parentElement;
+    function sizeBill(view) {
+      let queued=false;
+      function fit(){
+        queued=false;
+        if(!bill.isConnected)return;
+        const limit=view.innerHeight*0.24;
+        if(!limit)return;
+        bill.classList.remove("bf-short");
+        if(bill.offsetHeight>limit)bill.classList.add("bf-short");
+      }
+      function schedule(){
+        if(!queued){queued=true;view.requestAnimationFrame(fit)}
+      }
+      view.addEventListener("resize",schedule);
+      view.document.fonts?.ready.then(schedule);
+      return schedule;
+    }
+
+    const fitBill=sizeBill(doc.defaultView);
+    // Keep the original buttons, handlers and native disclosure state.
+    function layoutResult() {
+      const result=get("#screen .result-wrap");
+      if (!result || result.classList.contains("bf-result")) return;
+      const actions=result.querySelector(".result-info .result-actions");
+      const more=result.querySelector("details.more-breakfast");
+      const courses=result.querySelector(".dt-learning");
+      const coaching=result.querySelector(".dt-copy")?.closest(".dt-section");
+      if (!actions || !more || !courses || !coaching) return;
+      result.classList.add("bf-result");
+      actions.after(more);
+      coaching.before(courses);
+      const reward=courses.querySelector(":scope > p");
+      if (reward && !reward.querySelector(".bf-download-reminder")) {
+        const prompt=reward.ownerDocument.createElement("strong");
+        prompt.className="bf-download-reminder";
+        prompt.textContent="先下載上方的角色卡！";
+        reward.prepend(prompt);
+      }
+    }
     let phase = "home";
     function sync() {
       if (get("#start")) phase="home";
       else if (get("#again") && get(".result-actions a[download]")) {
         if (phase === "quiz") void count("quiz_completions");
         phase="result";
+        layoutResult();
         if(checks) doc.querySelectorAll(".dt-cta button:disabled").forEach(btn=>{
           const title=btn.closest(".dt-cta").querySelector("h3")?.textContent || "";
           const key=title.includes("工作坊")?"workshop_clicks":title.includes("教練訓")?"coach_clicks":null;
           if(!key)return;
           const b=doc.createElement("button");
           b.type="button";b.className=btn.className;b.textContent=btn.textContent+"（測試）";
+          b.dataset.bfTest="";
           b.title="只測試點擊，不會前往報名";
           b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(e.isTrusted)void count(key)});
           btn.replaceWith(b);
@@ -267,6 +481,7 @@
         return;
       }
       if (bill.parentNode !== container) container.append(bill);
+      fitBill();
     }
     doc.addEventListener("click",e=>{
       const node=e.target.closest?.("a,button");
